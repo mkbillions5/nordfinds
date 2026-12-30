@@ -3,109 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NordFinds | Les meilleures trouvailles au Canada</title>
-<meta name="description" content="Les meilleures trouvailles livrées au Canada. Rapide sur Amazon ou moins cher chez nous.">
+<title>NordFinds | Deux chemins pour chaque trouvaille</title>
+<meta name="description" content="Pour chaque produit : livraison rapide sur Amazon, ou un produit similaire moins cher chez nous. Livré partout au Canada.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-  :root{--red:#D52B1E;--red-dark:#A81F15;--ink:#16181D;--muted:#5F6470;--line:#E7E8EB;--bg:#FAFAFA;--card:#fff;--radius:16px}
+  :root{
+    --red:#D52B1E; --red-deep:#A51F15;
+    --navy:#14213D; --ice:#EAF0F4; --frost:#F7F9FB; --steel:#5B6B7F; --white:#FFFFFF;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",system-ui,-apple-system,sans-serif;font-variation-settings:"wdth" 100;color:var(--navy);background:var(--frost);line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  img{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 
-  /* Header */
-  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
-  .brand img{width:36px;height:36px;border-radius:50%}
-  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .lang button{border:0;background:#fff;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--muted)}
-  .lang button.on{background:var(--red);color:#fff}
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(247,249,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ice)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;font-variation-settings:"wdth" 115;letter-spacing:-.01em}
+  .brand img{width:34px;height:34px;border-radius:50%}
+  .lang{display:flex;gap:2px;background:var(--ice);padding:3px;border-radius:999px}
+  .lang button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font:700 13px "Archivo",sans-serif;color:var(--steel);cursor:pointer}
+  .lang button.on{background:var(--white);color:var(--navy);box-shadow:0 1px 2px rgba(20,33,61,.12)}
 
-  /* Hero */
-  .hero{background:var(--red);color:#fff;padding:56px 0 64px}
-  .hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:800;max-width:720px}
-  .hero p{font-size:18px;opacity:.92;margin-top:14px;max-width:560px}
-  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:560px}
-  .choice{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px}
-  .choice b{display:block;font-size:15px}
-  .choice span{font-size:13px;opacity:.9}
+  /* ---------- Hero: the fork in the road ---------- */
+  .hero{padding:56px 0 24px;overflow:hidden}
+  .hero h1{font-size:clamp(38px,8vw,78px);line-height:.95;font-weight:900;font-variation-settings:"wdth" 118;letter-spacing:-.025em;max-width:11ch}
+  .hero p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--steel);margin-top:18px;max-width:46ch}
+  .fork{position:relative;margin-top:34px}
+  .fork svg{width:100%;height:auto;display:block}
+  .road{fill:none;stroke-linecap:round;stroke-width:14}
+  .road.base{stroke:var(--navy)}
+  .road.fast{stroke:var(--navy)}
+  .road.cheap{stroke:var(--red)}
+  .dash{fill:none;stroke:var(--white);stroke-width:2.5;stroke-dasharray:10 12;stroke-linecap:round}
+  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s cubic-bezier(.6,.1,.2,1) forwards}
+  .draw.d2{animation-delay:.55s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:-6px}
+  .sign{border-radius:10px;padding:16px 18px;color:var(--white);opacity:0;transform:translateY(6px);animation:pop .5s ease forwards}
+  .sign.fast{background:var(--navy);animation-delay:1.5s}
+  .sign.cheap{background:var(--red);animation-delay:1.75s}
+  .sign b{display:block;font-size:clamp(20px,3vw,26px);font-weight:900;font-variation-settings:"wdth" 115;line-height:1.1}
+  .sign span{display:block;font-size:14px;opacity:.88;margin-top:4px}
+  @keyframes pop{to{opacity:1;transform:none}}
 
-  /* Products */
-  section.products{padding:48px 0}
-  .section-title{font-size:26px;font-weight:800;margin-bottom:6px}
-  .section-sub{color:var(--muted);margin-bottom:24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .photo{aspect-ratio:1/1;background:#F1F2F4;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;text-align:center;padding:20px}
-  .photo img{width:100%;height:100%;object-fit:cover}
-  .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .body h3{font-size:19px;line-height:1.25}
-  .body p{color:var(--muted);font-size:14px}
-  .btns{display:grid;gap:8px;margin-top:auto;padding-top:6px}
-  .btn{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;border:2px solid transparent}
-  .btn small{display:block;font-weight:400;font-size:12px;opacity:.85}
-  .btn.ours{background:var(--red);color:#fff}
-  .btn.ours:hover{background:var(--red-dark)}
-  .btn.amz{background:#fff;border-color:var(--ink);color:var(--ink)}
-  .btn.amz:hover{background:#F3F3F3}
-  .price{font-size:18px;font-weight:800;white-space:nowrap}
-  .btn.disabled{opacity:.45;pointer-events:none}
+  /* ---------- Products ---------- */
+  .finds{padding:56px 0 24px}
+  .finds h2{font-size:clamp(26px,4vw,36px);font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:-.015em}
+  .finds .sub{color:var(--steel);margin-top:6px}
+  .list{margin-top:26px;display:grid;gap:22px}
+  .item{display:grid;grid-template-columns:minmax(0,300px) 1fr;background:var(--white);border:1px solid var(--ice);border-radius:18px;overflow:hidden}
+  .pic{background:var(--ice);min-height:300px;display:flex;align-items:center;justify-content:center;color:var(--steel);font-weight:600}
+  .pic img{width:100%;height:100%;object-fit:cover}
+  .info{padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+  .info h3{font-size:clamp(21px,2.6vw,27px);font-weight:800;font-variation-settings:"wdth" 108;line-height:1.15;letter-spacing:-.01em}
+  .info p.d{color:var(--steel);font-size:15px;max-width:52ch}
 
-  /* Trust */
-  .trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0}
-  .trust .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .trust h4{font-size:16px;margin-bottom:4px}
-  .trust p{color:var(--muted);font-size:14px}
+  /* the switch: the one memorable interaction */
+  .switch{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--ice);border-radius:999px;padding:4px;margin-top:6px;max-width:420px}
+  .switch button{position:relative;z-index:1;border:0;background:transparent;padding:11px 10px;border-radius:999px;font:800 15px "Archivo",sans-serif;font-variation-settings:"wdth" 108;color:var(--steel);cursor:pointer;transition:color .25s}
+  .switch button[aria-pressed="true"]{color:var(--white)}
+  .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--red);transition:transform .35s cubic-bezier(.5,.1,.2,1.2),background .35s}
+  .item[data-path="fast"] .thumb{transform:translateX(100%);background:var(--navy)}
 
-  /* Footer */
-  footer{padding:32px 0 48px;color:var(--muted);font-size:13px}
-  footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
-  footer a{color:var(--ink);font-weight:600;text-decoration:none}
-  .disclosure{margin-top:8px;font-size:12px}
+  .lane{display:none;margin-top:4px}
+  .item[data-path="cheap"] .lane.cheap,.item[data-path="fast"] .lane.fast{display:block;animation:lane .35s ease}
+  @keyframes lane{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+  .lane .row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .lane .price{font-size:clamp(30px,4vw,38px);font-weight:900;font-variation-settings:"wdth" 110;letter-spacing:-.02em}
+  .lane .where{font-weight:700}
+  .lane .when{color:var(--steel);font-size:14px;margin-top:2px}
+  .go{display:inline-block;margin-top:14px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 22px;border-radius:12px;color:var(--white);transition:transform .15s,background .2s}
+  .go:active{transform:scale(.98)}
+  .lane.cheap .go{background:var(--red)}
+  .lane.cheap .go:hover{background:var(--red-deep)}
+  .lane.fast .go{background:var(--navy)}
+  .lane.fast .go:hover{background:#0c1528}
+  .go.off{opacity:.4;pointer-events:none}
 
-  @media(max-width:520px){.choices{grid-template-columns:1fr}.hero{padding:40px 0 48px}}
+  /* ---------- How it works (a real sequence) ---------- */
+  .how{padding:48px 0}
+  .how h2{font-size:clamp(24px,3.5vw,32px);font-weight:900;font-variation-settings:"wdth" 112}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+  .steps li{counter-increment:s;border-top:3px solid var(--navy);padding-top:14px}
+  .steps li::before{content:counter(s);display:block;font-weight:900;font-size:30px;font-variation-settings:"wdth" 120;color:var(--red);line-height:1}
+  .steps h4{font-size:17px;font-weight:800;margin-top:8px}
+  .steps p{color:var(--steel);font-size:14px;margin-top:4px}
+
+  /* ---------- Trust + footer ---------- */
+  .trust{background:var(--navy);color:var(--white);padding:40px 0}
+  .trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .trust h4{font-size:16px;font-weight:800}
+  .trust p{font-size:14px;opacity:.78;margin-top:4px}
+  footer{padding:30px 0 46px;color:var(--steel);font-size:13px}
+  footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}
+  footer .links a{color:var(--navy);font-weight:700;text-decoration:none}
+  footer .links a:hover{text-decoration:underline}
+  .disclosure{margin-top:8px;font-size:12px;max-width:70ch}
+
+  @media (max-width:720px){
+    .item{grid-template-columns:1fr}
+    .pic{min-height:0;aspect-ratio:4/3}
+    .steps,.trust .wrap{grid-template-columns:1fr}
+    .signs{grid-template-columns:1fr 1fr}
+    .sign{padding:12px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .draw{stroke-dashoffset:0}
+    .sign{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="./"><img src="logo.png" alt="NordFinds">NordFinds</a>
+    <a class="brand" href="./"><img src="logo.png" alt="">NordFinds</a>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button data-lang="fr">FR</button><button data-lang="en">EN</button>
     </div>
   </div>
 </header>
 
+<main>
 <section class="hero">
   <div class="wrap">
     <h1 data-i18n="heroTitle"></h1>
-    <p data-i18n="heroSub"></p>
-    <div class="choices">
-      <div class="choice"><b data-i18n="fastTitle"></b><span data-i18n="fastSub"></span></div>
-      <div class="choice"><b data-i18n="cheapTitle"></b><span data-i18n="cheapSub"></span></div>
+    <p class="lead" data-i18n="heroSub"></p>
+
+    <div class="fork" aria-hidden="true">
+      <svg viewBox="0 0 1000 170" preserveAspectRatio="none">
+        <path class="road base draw" style="--len:330" d="M0,85 L320,85"/>
+        <path class="road fast draw d2" style="--len:720" d="M320,85 C470,85 470,30 620,30 L1000,30"/>
+        <path class="road cheap draw d2" style="--len:720" d="M320,85 C470,85 470,140 620,140 L1000,140"/>
+        <path class="dash" d="M10,85 L310,85"/>
+      </svg>
+    </div>
+    <div class="signs">
+      <div class="sign fast"><b data-i18n="fastTitle"></b><span data-i18n="fastSub"></span></div>
+      <div class="sign cheap"><b data-i18n="cheapTitle"></b><span data-i18n="cheapSub"></span></div>
     </div>
   </div>
 </section>
 
-<section class="products">
+<section class="finds" id="finds">
   <div class="wrap">
-    <h2 class="section-title" data-i18n="productsTitle"></h2>
-    <p class="section-sub" data-i18n="productsSub"></p>
-    <div class="grid" id="grid"></div>
+    <h2 data-i18n="productsTitle"></h2>
+    <p class="sub" data-i18n="productsSub"></p>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2 data-i18n="howTitle"></h2>
+    <ol class="steps">
+      <li><h4 data-i18n="s1"></h4><p data-i18n="s1d"></p></li>
+      <li><h4 data-i18n="s2"></h4><p data-i18n="s2d"></p></li>
+      <li><h4 data-i18n="s3"></h4><p data-i18n="s3d"></p></li>
+    </ol>
   </div>
 </section>
 
 <section class="trust">
-  <div class="wrap grid">
+  <div class="wrap">
     <div><h4 data-i18n="t1"></h4><p data-i18n="t1s"></p></div>
     <div><h4 data-i18n="t2"></h4><p data-i18n="t2s"></p></div>
     <div><h4 data-i18n="t3"></h4><p data-i18n="t3s"></p></div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -123,9 +196,9 @@
 <script>
 /* ============================================================
    TES PRODUITS : modifie seulement cette liste.
-   - image : mets la photo dans le dossier images/ (ex. "images/semelles.jpg")
+   - image : lien ou fichier de la photo
    - ourPrice : ton prix (texte, ex. "49,99 $")
-   - stripeLink : ton lien Stripe Payment Link (https://buy.stripe.com/...)
+   - stripeLink : ton lien Stripe Payment Link
    - amazonLink : ton lien Amazon Associates (avec ton tag)
    Si un lien est vide, le bouton est grisé automatiquement.
    ============================================================ */
@@ -152,31 +225,41 @@ const PRODUCTS = [
 
 const T = {
   fr: {
-    heroTitle: "Les meilleures trouvailles, livrées au Canada.",
-    heroSub: "Pour chaque produit, tu choisis : la livraison rapide sur Amazon, ou un produit similaire moins cher chez nous.",
+    heroTitle: "Deux chemins pour chaque trouvaille.",
+    heroSub: "Tu veux le recevoir vite ? Amazon, en 1 à 2 jours. Tu veux payer moins ? Un produit similaire chez nous, livré partout au Canada.",
     fastTitle: "Rapide", fastSub: "Version de marque sur Amazon, livrée en 1 à 2 jours",
     cheapTitle: "Moins cher", cheapSub: "Produit similaire chez nous, livré en 7 à 12 jours ouvrables",
-    productsTitle: "Nos trouvailles", productsSub: "Choisis l'option qui te convient.",
-    buyOurs: "Acheter chez nous", buyOursSub: "Livré en 7 à 12 jours ouvrables",
-    buyAmz: "Voir sur Amazon", buyAmzSub: "Version de marque, livraison rapide",
+    productsTitle: "Nos trouvailles", productsSub: "Choisis ton chemin pour chaque produit.",
+    tabCheap: "Moins cher", tabFast: "Rapide",
+    cheapWhere: "Chez NordFinds", cheapWhen: "Livré en 7 à 12 jours ouvrables", cheapGo: "Acheter chez nous",
+    fastPrice: "Prix sur Amazon", fastWhere: "Version de marque", fastWhen: "Livrée en 1 à 2 jours avec Prime", fastGo: "Voir sur Amazon",
     noPhoto: "Photo à venir",
+    howTitle: "Comment ça marche",
+    s1: "Choisis ta trouvaille", s1d: "Des produits utiles, sélectionnés pour l'hiver et la maison.",
+    s2: "Choisis ton chemin", s2d: "Rapide sur Amazon, ou moins cher chez nous. Tu décides.",
+    s3: "Reçois-le chez toi", s3d: "Numéro de suivi par courriel dès que ta commande part.",
     t1: "Paiement sécurisé", t1s: "Les paiements sont traités par Stripe. Nous ne voyons jamais ta carte.",
-    t2: "Livraison partout au Canada", t2s: "Numéro de suivi envoyé par courriel dès que ta commande part.",
-    t3: "Une question?", t3s: "Écris-nous à nordfindsnco@gmail.com, on répond vite.",
+    t2: "Livraison partout au Canada", t2s: "Suivi de commande inclus sur chaque achat chez nous.",
+    t3: "Une question ?", t3s: "Écris-nous à nordfindsnco@gmail.com, on répond vite.",
     fShipping: "Livraison", fReturns: "Retours et remboursements", fPrivacy: "Confidentialité", fContact: "Nous joindre",
     amazonDisclosure: "En tant que Partenaire Amazon, NordFinds réalise un bénéfice sur les achats remplissant les conditions requises. Les prix sur Amazon peuvent changer en tout temps."
   },
   en: {
-    heroTitle: "Canada's best finds, delivered.",
-    heroSub: "For every product, you choose: fast delivery on Amazon, or a similar product for less with us.",
+    heroTitle: "Two roads for every find.",
+    heroSub: "Want it fast? Amazon, in 1–2 days. Want to pay less? A similar product from us, shipped anywhere in Canada.",
     fastTitle: "Fast", fastSub: "Brand version on Amazon, delivered in 1–2 days",
     cheapTitle: "Cheaper", cheapSub: "Similar product from us, delivered in 7–12 business days",
-    productsTitle: "Our finds", productsSub: "Pick the option that works for you.",
-    buyOurs: "Buy from us", buyOursSub: "Delivered in 7–12 business days",
-    buyAmz: "See on Amazon", buyAmzSub: "Brand version, fast delivery",
+    productsTitle: "Our finds", productsSub: "Pick your road for each product.",
+    tabCheap: "Cheaper", tabFast: "Fast",
+    cheapWhere: "From NordFinds", cheapWhen: "Delivered in 7–12 business days", cheapGo: "Buy from us",
+    fastPrice: "Price on Amazon", fastWhere: "Brand version", fastWhen: "Delivered in 1–2 days with Prime", fastGo: "See on Amazon",
     noPhoto: "Photo coming soon",
+    howTitle: "How it works",
+    s1: "Pick a find", s1d: "Useful products, picked for winter and home.",
+    s2: "Pick your road", s2d: "Fast on Amazon, or cheaper with us. Your call.",
+    s3: "Get it at home", s3d: "Tracking number by email as soon as your order ships.",
     t1: "Secure checkout", t1s: "Payments are processed by Stripe. We never see your card.",
-    t2: "Shipping across Canada", t2s: "Tracking number emailed as soon as your order ships.",
+    t2: "Shipping across Canada", t2s: "Order tracking included on every purchase from us.",
     t3: "Questions?", t3s: "Email us at nordfindsnco@gmail.com, we reply fast.",
     fShipping: "Shipping", fReturns: "Returns & refunds", fPrivacy: "Privacy", fContact: "Contact us",
     amazonDisclosure: "As an Amazon Associate, NordFinds earns from qualifying purchases. Amazon prices may change at any time."
@@ -194,25 +277,38 @@ function render(lang){
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[lang][el.dataset.i18n]; });
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   const t = T[lang];
-  document.getElementById("grid").innerHTML = PRODUCTS.map(p => `
-    <article class="card">
-      <div class="photo">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name[lang])}" loading="lazy">` : esc(t.noPhoto)}</div>
-      <div class="body">
+  document.getElementById("list").innerHTML = PRODUCTS.map((p, i) => `
+    <article class="item" data-path="cheap">
+      <div class="pic">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name[lang])}" loading="lazy">` : esc(t.noPhoto)}</div>
+      <div class="info">
         <h3>${esc(p.name[lang])}</h3>
-        <p>${esc(p.desc[lang])}</p>
-        <div class="btns">
-          <a class="btn ours ${p.stripeLink ? "" : "disabled"}" href="${esc(p.stripeLink || "#")}" target="_blank" rel="noopener">
-            <span>${esc(t.buyOurs)}<small>${esc(t.buyOursSub)}</small></span>
-            ${p.ourPrice ? `<span class="price">${esc(p.ourPrice)}</span>` : ""}
-          </a>
-          <a class="btn amz ${p.amazonLink ? "" : "disabled"}" href="${esc(p.amazonLink || "#")}" target="_blank" rel="noopener sponsored">
-            <span>${esc(t.buyAmz)}<small>${esc(t.buyAmzSub)}</small></span><span>→</span>
-          </a>
+        <p class="d">${esc(p.desc[lang])}</p>
+        <div class="switch" role="group" aria-label="${esc(p.name[lang])}">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-go="cheap" aria-pressed="true">${esc(t.tabCheap)}</button>
+          <button type="button" data-go="fast" aria-pressed="false">${esc(t.tabFast)}</button>
+        </div>
+        <div class="lane cheap">
+          <div class="row"><span class="price">${esc(p.ourPrice || "")}</span><span class="where">${esc(t.cheapWhere)}</span></div>
+          <div class="when">${esc(t.cheapWhen)}</div>
+          <a class="go ${p.stripeLink ? "" : "off"}" href="${esc(p.stripeLink || "#")}" target="_blank" rel="noopener">${esc(t.cheapGo)}</a>
+        </div>
+        <div class="lane fast">
+          <div class="row"><span class="price" style="font-size:clamp(22px,3vw,28px)">${esc(t.fastPrice)}</span><span class="where">${esc(t.fastWhere)}</span></div>
+          <div class="when">${esc(t.fastWhen)}</div>
+          <a class="go ${p.amazonLink ? "" : "off"}" href="${esc(p.amazonLink || "#")}" target="_blank" rel="noopener sponsored">${esc(t.fastGo)}</a>
         </div>
       </div>
     </article>`).join("");
 }
 
+document.addEventListener("click", e => {
+  const b = e.target.closest(".switch button");
+  if (!b) return;
+  const item = b.closest(".item");
+  item.dataset.path = b.dataset.go;
+  item.querySelectorAll(".switch button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+});
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   try { localStorage.setItem("nf_lang", b.dataset.lang); } catch(e){}
   render(b.dataset.lang);
